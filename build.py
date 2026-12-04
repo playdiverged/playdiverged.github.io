@@ -17,7 +17,7 @@ CRAFT = [
  ('drones', 'Drones', 'drone.cargo', 'Send something else', "Pay for a drilling platform, point at it on the map and let your drones do the flying. They come home with the ore.", ['drone.cargo', 'drone.station', 'farm.drone.platform']),
  ('computers', 'Computers', 'server.rack', 'Write some code', "The computers in the game run real Lua. Watch your cameras, switch your lights, or wake yourself up when somebody walks through a laser. Not your thing? The lights have a switch too.", ['server.rack', 'display.large', 'camera.security', 'sensor.laser', 'network.extender']),
  ('home', 'Home', 'decor.scrap.throne', 'Make it yours', "Armchairs, a telescope, a robot gnome, a throne made of scrap. Put your favourite camera on the big screen and sit down for a bit.", ['decor.scrap.throne', 'decor.plush.kupolobrach', 'decor.robot.gnome', 'decor.telescope', 'decor.boombox', 'decor.snow.globe']),
- ('teleport', 'Teleporters', 'teleporter', 'Skip the walk', "Step into the light in the dunes and step out in the red jungle. Give each one a good name, or you'll end up in the wrong place.", ['teleporter', 'part.circuit', 'power.inverter']),
+ ('teleport', 'Teleport', 'teleporter', 'Skip the walk', "Step into the light in the dunes and step out in the red jungle. Give each one a good name, or you'll end up in the wrong place.", ['teleporter', 'part.circuit', 'power.inverter']),
 ]
 RIDES = [
  ('buggy', 'Buggy', "Point it at a dune and don't lift your foot."),
@@ -88,8 +88,8 @@ HTML = f'''<!doctype html>
 <link rel="icon" href="img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/oxanium-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
-<script src="site.js?v=3" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="site.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#world">Skip to content</a>

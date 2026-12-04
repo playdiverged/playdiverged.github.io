@@ -44,7 +44,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* top bar = the game's menu tabs */
 .bar { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--bar); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; padding: 0 clamp(1rem, 2.5vw, 2.5rem); transition: background .3s, box-shadow .3s; }
-.bar.solid { background: rgb(11 21 34 / .9); box-shadow: 0 1px 0 var(--line); }
+.bar.solid { background: var(--navy); box-shadow: 0 1px 0 var(--line); }
 .home { transition: opacity .3s; justify-self: start; }
 .bar > .btn { justify-self: end; }
 .home img { width: 150px; }
@@ -201,8 +201,8 @@ footer { width: min(1360px, 92vw); margin-inline: auto; padding: 1.4rem 0 2rem; 
   nav a { padding: .8rem 1rem; }
   .crafting { scroll-margin-top: 0; }
   .craft { grid-template-columns: minmax(0, 1fr); }
-  .cats { display: flex; overflow-x: auto; scrollbar-width: none; }
-  .cat { flex: none; }
+  .cats { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+  .cat { flex-direction: column; gap: .3rem; padding: .6rem .2rem .5rem; font-size: .85rem; line-height: 1.1; text-align: center; background: rgb(230 218 185 / .07); }
   .make { grid-template-columns: minmax(0, 1fr); align-content: start; }
   .screen { min-height: 0; aspect-ratio: 16/9; }
   .slots { margin-top: 0; }
@@ -227,6 +227,8 @@ footer { width: min(1360px, 92vw); margin-inline: auto; padding: 1.4rem 0 2rem; 
   .env { font-size: 1rem; }
   .env span { margin-right: .8rem; }
   .pause { bottom: auto; top: calc(var(--bar) + .5rem); }
+  .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: .6rem; }
+  .cat { font-size: .72rem; }
   .conditions { padding: 1rem 1.2rem; }
   .place-text p { font-size: 1.05rem; }
 }
