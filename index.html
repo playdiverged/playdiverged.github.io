@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- When the Steam page is public, change class="steam-soon" to class="steam-live". Nothing else has to change. -->
-<html lang="en" class="steam-soon">
+<!-- Made by build.py: change the text there. -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,124 +13,206 @@
 <meta property="og:url" content="https://playdiverged.com/">
 <meta property="og:image" content="https://playdiverged.com/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14132b">
+<meta name="theme-color" content="#0b1522">
 <link rel="icon" href="img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/oxanium-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="hero">
-  <img class="hero-photo" src="img/planet-2560.webp" srcset="img/planet-960.webp 960w, img/planet-2560.webp 2560w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Before sunrise: a huge planet with clouds hangs over dark rocks, palm trees and the sea." fetchpriority="high">
-  <div class="hero-text wrap">
-    <h1><img src="img/logo.webp" width="1280" height="250" alt="Diverged"></h1>
-    <p class="lead">Nobody has heard from Kepler in years. You're about to land there.</p>
-    <div class="actions">
-      <a class="btn btn-main when-live" href="https://store.steampowered.com/app/2130270/Diverged/">Wishlist on Steam</a>
-      <a class="btn btn-main when-soon" href="#trailer">Watch the trailer</a>
-      <a class="btn btn-quiet when-live" href="#trailer">Watch the trailer</a>
-      <p class="date">Early Access on Steam, July 2027</p>
-    </div>
-  </div>
+<a class="skip" href="#world">Skip to content</a>
+<header class="bar">
+  <a class="home" href="#top" aria-label="Diverged, back to top"><img src="img/logo.webp" width="1280" height="250" alt=""></a>
+  <button class="menu" aria-expanded="false" aria-controls="tabs">Menu</button>
+  <nav id="tabs" aria-label="Main">
+    <a href="#world">World</a><a href="#creatures">Creatures</a><a href="#crafting">Crafting</a><a href="#travel">Travel</a><a href="#servers">Servers</a><a href="#support">Support</a>
+  </nav>
+  <a class="btn " href="video/diverged-trailer.mp4" data-trailer>Watch the trailer</a>
 </header>
 
-<main id="main">
+<main>
+<section class="hero full" id="top">
+  <video class="bg" muted loop playsinline autoplay preload="auto" poster="img/poster-hero.webp" src="video/hero.mp4" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero-in">
+    <h1><img src="img/logo.webp" width="1280" height="250" alt="Diverged" fetchpriority="high"></h1>
+    <p class="lead">Nobody has heard from Kepler in years.<br>You're about to land there.</p>
+    <div class="actions"><a class="btn big" href="video/diverged-trailer.mp4" data-trailer>Watch the trailer</a></div>
+    <p class="date">Early Access on Steam, July 2027</p>
+  </div>
+  <button class="pause" aria-pressed="false">Pause video</button>
+</section>
 
-<section class="night" id="trailer">
+<section class="fall" aria-label="How it starts">
+  <div class="fall-in full">
+    <video class="bg" muted loop playsinline preload="none" poster="img/poster-fall.webp" data-src="video/fall.mp4" aria-hidden="true" tabindex="-1"></video><video class="bg second" muted loop playsinline preload="none" poster="img/poster-landed.webp" data-src="video/landed.mp4" aria-hidden="true" tabindex="-1"></video>
+    <div class="lines">
+      <p>You wake up strapped into a seat, falling, with fire outside the window.</p>
+      <p>Then there's a hard thump, and it goes quiet.</p>
+      <p>People used to live here. Nobody has come to meet you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="world full" id="world">
+  <div class="stack"><video class="bg on" muted loop playsinline preload="none" poster="img/poster-jungle.webp" data-src="video/jungle.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-dunes.webp" data-src="video/dunes.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-swamp.webp" data-src="video/swamp.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-elderwood.webp" data-src="video/elderwood.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-sandwoods.webp" data-src="video/sandwoods.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-island.webp" data-src="video/island.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="compass"><div class="strip" role="tablist" aria-label="Places"><button class="way" id="way-jungle" role="tab" aria-selected="true" aria-controls="place-jungle"><b>NW</b><span>Red jungle</span></button>
+<button class="way" id="way-dunes" role="tab" aria-selected="false" aria-controls="place-dunes"><b>N</b><span>The dunes</span></button>
+<button class="way" id="way-swamp" role="tab" aria-selected="false" aria-controls="place-swamp"><b>NE</b><span>The swamp</span></button>
+<button class="way" id="way-elderwood" role="tab" aria-selected="false" aria-controls="place-elderwood"><b>E</b><span>Elderwood</span></button>
+<button class="way" id="way-sandwoods" role="tab" aria-selected="false" aria-controls="place-sandwoods"><b>SE</b><span>Sandwoods</span></button>
+<button class="way" id="way-island" role="tab" aria-selected="false" aria-controls="place-island"><b>S</b><span>The island in the sky</span></button></div></div>
+  <h2>Go for a walk</h2>
+  <div class="places"><article class="place on" id="place-jungle" role="tabpanel" aria-labelledby="way-jungle">
+  <div class="place-text"><h3>Red jungle</h3><p>The grass is crimson and the trees stand up on their roots. It glows at night. It's the prettiest place on the planet, and the rain is radioactive.</p></div>
+  <div class="card conditions"><h4>Conditions</h4><div class="stat"><span>Radiation</span><span class="cells bad" role="img" aria-label="7 out of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div class="stat"><span>Oxygen</span><span class="cells water" role="img" aria-label="10 out of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p class="note">Bring pills</p></div>
+</article>
+<article class="place" id="place-dunes" role="tabpanel" aria-labelledby="way-dunes">
+  <div class="place-text"><h3>The dunes</h3><p>Orange sand all the way down to the sea, with nothing on it but your own footprints.</p></div>
+  <div class="card conditions"><h4>Conditions</h4><div class="stat"><span>Radiation</span><span class="cells bad" role="img" aria-label="0 out of 10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="stat"><span>Oxygen</span><span class="cells water" role="img" aria-label="10 out of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p class="note">Mind the spiders</p></div>
+</article>
+<article class="place" id="place-swamp" role="tabpanel" aria-labelledby="way-swamp">
+  <div class="place-text"><h3>The swamp</h3><p>Still black water, trees with swollen feet and a lot of fireflies. Go slowly, and keep your legs in the boat.</p></div>
+  <div class="card conditions"><h4>Conditions</h4><div class="stat"><span>Radiation</span><span class="cells bad" role="img" aria-label="0 out of 10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="stat"><span>Oxygen</span><span class="cells water" role="img" aria-label="10 out of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p class="note">Leeches</p></div>
+</article>
+<article class="place" id="place-elderwood" role="tabpanel" aria-labelledby="way-elderwood">
+  <div class="place-text"><h3>Elderwood</h3><p>The trunks are too wide to see around, and the mist comes in at dusk. Some of the mushrooms light the way. They don't say where to.</p></div>
+  <div class="card conditions"><h4>Conditions</h4><div class="stat"><span>Radiation</span><span class="cells bad" role="img" aria-label="0 out of 10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="stat"><span>Oxygen</span><span class="cells water" role="img" aria-label="10 out of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p class="note">You're not the only one here</p></div>
+</article>
+<article class="place" id="place-sandwoods" role="tabpanel" aria-labelledby="way-sandwoods">
+  <div class="place-text"><h3>Sandwoods</h3><p>Where the forest meets the beach. Find a good root to sit on and watch the sun go into the water.</p></div>
+  <div class="card conditions"><h4>Conditions</h4><div class="stat"><span>Radiation</span><span class="cells bad" role="img" aria-label="0 out of 10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="stat"><span>Oxygen</span><span class="cells water" role="img" aria-label="10 out of 10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><p class="note">You may lose track of time</p></div>
+</article>
+<article class="place" id="place-island" role="tabpanel" aria-labelledby="way-island">
+  <div class="place-text"><h3>The island in the sky</h3><p>It just hangs there. The waterfalls turn to mist before they reach the ground, and the view is worth the climb.</p></div>
+  <div class="card conditions"><h4>Conditions</h4><div class="stat"><span>Radiation</span><span class="cells bad" role="img" aria-label="0 out of 10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="stat"><span>Oxygen</span><span class="cells water" role="img" aria-label="2 out of 10"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><p class="note">Bring a mask</p></div>
+</article></div>
+  <button class="turn left" aria-label="Previous place"></button><button class="turn right" aria-label="Next place"></button>
+</section>
+
+<section class="creatures" id="creatures">
+  <h2>Meet the locals</h2>
+  <div class="split">
+    <article><video class="bg" muted loop playsinline preload="none" poster="img/poster-rays.webp" data-src="video/rays.mp4" aria-hidden="true" tabindex="-1"></video><div><h3>Some will let you watch</h3><p>Big gentle rays glide over the beach in the evening. Giant domes drift past like jellyfish and hum to themselves.</p></div></article>
+    <article class="danger"><video class="bg" muted loop playsinline preload="none" poster="img/poster-spider.webp" data-src="video/spider.mp4" aria-hidden="true" tabindex="-1"></video><div><h3>Some are watching you</h3><p>The spiders crouch before they jump, so you get about half a second. If a worm rears up in front of you, back away slowly.</p></div></article>
+  </div>
+</section>
+
+<section class="crafting" id="crafting">
   <div class="wrap">
-    <video controls preload="none" playsinline poster="img/trailer-poster.webp" width="1280" height="720">
-      <source src="video/diverged-trailer.mp4" type="video/mp4">
-      <a href="video/diverged-trailer.mp4">Download the trailer</a>
-    </video>
-    <div class="story">
-      <h2>It's very quiet down here</h2>
-      <div>
-        <p>You wake up strapped into a seat, falling, with fire outside the window. Then there's a hard thump, and silence.</p>
-        <p>You climb out near a beach. The sky is turning pink, and another planet hangs over the sea, so big that you have to look up to see the top of it. People used to live here. Nobody has come to meet you.</p>
-        <p>So you pick up a few sticks and start again.</p>
-      </div>
+    <h2>Make a home</h2>
+    <div class="craft">
+      <div class="cats card" role="tablist" aria-label="Crafting"><button class="cat" id="cat-build" role="tab" aria-selected="true" aria-controls="make-build"><img src="img/items/hammer.webp" width="40" height="40" alt="" loading="lazy">Building</button>
+<button class="cat" id="cat-power" role="tab" aria-selected="false" aria-controls="make-power"><img src="img/items/solar.large.webp" width="40" height="40" alt="" loading="lazy">Power</button>
+<button class="cat" id="cat-farm" role="tab" aria-selected="false" aria-controls="make-farm"><img src="img/items/seed.sunflower.webp" width="40" height="40" alt="" loading="lazy">Farming</button>
+<button class="cat" id="cat-machines" role="tab" aria-selected="false" aria-controls="make-machines"><img src="img/items/constructor.small.webp" width="40" height="40" alt="" loading="lazy">Machines</button>
+<button class="cat" id="cat-drones" role="tab" aria-selected="false" aria-controls="make-drones"><img src="img/items/drone.cargo.webp" width="40" height="40" alt="" loading="lazy">Drones</button>
+<button class="cat" id="cat-computers" role="tab" aria-selected="false" aria-controls="make-computers"><img src="img/items/server.rack.webp" width="40" height="40" alt="" loading="lazy">Computers</button>
+<button class="cat" id="cat-home" role="tab" aria-selected="false" aria-controls="make-home"><img src="img/items/decor.scrap.throne.webp" width="40" height="40" alt="" loading="lazy">Home</button>
+<button class="cat" id="cat-teleport" role="tab" aria-selected="false" aria-controls="make-teleport"><img src="img/items/teleporter.webp" width="40" height="40" alt="" loading="lazy">Teleporters</button></div>
+      <div class="makes card"><article class="make on" id="make-build" role="tabpanel" aria-labelledby="cat-build">
+  <div class="screen"><video class="" muted loop playsinline preload="none" poster="img/poster-build.webp" data-src="video/build.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="detail"><h3>Your first house will be made of sticks</h3><p>You'll be proud of it anyway. Later you can swap it for wood, concrete or metal, one wall at a time, until it's the sort of place people stop to look at.</p><div class="slots"><span class="slot"><img src="img/items/build.tp.wall.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/build.wd.wall.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/build.cc.wall.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/build.mt.wall.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/shovel.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/blueprint.scroll.webp" width="56" height="56" alt="" loading="lazy"></span></div></div>
+</article>
+<article class="make" id="make-power" role="tabpanel" aria-labelledby="cat-power">
+  <div class="screen"><video class="" muted loop playsinline preload="none" poster="img/poster-power.webp" data-src="video/power.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="detail"><h3>Get the lights on</h3><p>It starts with one solar panel and one lamp. Point the panel at the sun, run a cable, and wait for the first evening you don't spend in the dark.</p><div class="slots"><span class="slot"><img src="img/items/solar.large.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/wind.turbine.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/battery.medium.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/power.inverter.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/light.ceiling.webp" width="56" height="56" alt="" loading="lazy"></span></div></div>
+</article>
+<article class="make" id="make-farm" role="tabpanel" aria-labelledby="cat-farm">
+  <div class="screen"><video class="" muted loop playsinline preload="none" poster="img/poster-farm.webp" data-src="video/farm.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="detail"><h3>Grow something</h3><p>Sow a few seeds, set up the water and the lights, and cross your best plants to get better ones. Put a beehive in the corner while you're at it.</p><div class="slots"><span class="slot"><img src="img/items/seed.sunflower.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/seed.coilfruit.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/planter.box.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/farm.sprinkler.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/grow.light.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/beehive.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/honey.jar.webp" width="56" height="56" alt="" loading="lazy"></span></div></div>
+</article>
+<article class="make" id="make-machines" role="tabpanel" aria-labelledby="cat-machines">
+  <div class="screen"><video class="" muted loop playsinline preload="none" poster="img/poster-machines.webp" data-src="video/machines.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="detail"><h3>Let the machines do it</h3><p>Ore goes in at one end and parts come out at the other. You'll stand there and watch it for longer than you planned to.</p><div class="slots"><span class="slot"><img src="img/items/smelter.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/conveyor.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/conveyor.splitter.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/constructor.small.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/cobalt.ingot.webp" width="56" height="56" alt="" loading="lazy"></span></div></div>
+</article>
+<article class="make" id="make-drones" role="tabpanel" aria-labelledby="cat-drones">
+  <div class="screen"><video class="" muted loop playsinline preload="none" poster="img/poster-drones.webp" data-src="video/drones.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="detail"><h3>Send something else</h3><p>Pay for a drilling platform, point at it on the map and let your drones do the flying. They come home with the ore.</p><div class="slots"><span class="slot"><img src="img/items/drone.cargo.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/drone.station.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/farm.drone.platform.webp" width="56" height="56" alt="" loading="lazy"></span></div></div>
+</article>
+<article class="make" id="make-computers" role="tabpanel" aria-labelledby="cat-computers">
+  <div class="screen"><video class="" muted loop playsinline preload="none" poster="img/poster-computers.webp" data-src="video/computers.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="detail"><h3>Write some code</h3><p>The computers in the game run real Lua. Watch your cameras, switch your lights, or wake yourself up when somebody walks through a laser. Not your thing? The lights have a switch too.</p><div class="slots"><span class="slot"><img src="img/items/server.rack.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/display.large.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/camera.security.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/sensor.laser.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/network.extender.webp" width="56" height="56" alt="" loading="lazy"></span></div></div>
+</article>
+<article class="make" id="make-home" role="tabpanel" aria-labelledby="cat-home">
+  <div class="screen"><video class="" muted loop playsinline preload="none" poster="img/poster-home.webp" data-src="video/home.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="detail"><h3>Make it yours</h3><p>Armchairs, a telescope, a robot gnome, a throne made of scrap. Put your favourite camera on the big screen and sit down for a bit.</p><div class="slots"><span class="slot"><img src="img/items/decor.scrap.throne.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/decor.plush.kupolobrach.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/decor.robot.gnome.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/decor.telescope.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/decor.boombox.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/decor.snow.globe.webp" width="56" height="56" alt="" loading="lazy"></span></div></div>
+</article>
+<article class="make" id="make-teleport" role="tabpanel" aria-labelledby="cat-teleport">
+  <div class="screen"><video class="" muted loop playsinline preload="none" poster="img/poster-teleport.webp" data-src="video/teleport.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="detail"><h3>Skip the walk</h3><p>Step into the light in the dunes and step out in the red jungle. Give each one a good name, or you'll end up in the wrong place.</p><div class="slots"><span class="slot"><img src="img/items/teleporter.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/part.circuit.webp" width="56" height="56" alt="" loading="lazy"></span><span class="slot"><img src="img/items/power.inverter.webp" width="56" height="56" alt="" loading="lazy"></span></div></div>
+</article></div>
     </div>
   </div>
 </section>
 
-<section class="dune">
-  <img class="bleed" src="img/base-2560.webp" srcset="img/base-1280.webp 1280w, img/base-2560.webp 2560w" sizes="max(100vw, 900px)" width="2560" height="827" loading="lazy" alt="A large wooden base with glass walls on a dune beside the sea, with the sun rising behind it.">
-  <div class="wrap two">
-    <div>
-      <h2>Your first house will be made of sticks</h2>
-      <p>You'll be proud of it anyway. Later you can swap it for wood, concrete or metal, one wall at a time, until it's the sort of place people stop to look at.</p>
-      <p>Dig a cellar, plant a garden, put a throne made of scrap in the living room. It's your planet now.</p>
-    </div>
-    <div>
-      <h2>Get the lights on</h2>
-      <p>It starts with one solar panel and one lamp. Before long there are batteries, belts and drones, and the whole place hums.</p>
-      <p>Like to tinker? The computers in the game run real Lua code. Don't? The lights have a switch.</p>
-    </div>
-  </div>
-  <div class="wrap pair">
-    <img src="img/wiring-1920.webp" srcset="img/wiring-960.webp 960w, img/wiring-1920.webp 1920w" sizes="(max-width: 760px) 92vw, 600px" width="1920" height="1080" loading="lazy" alt="Wiring up a row of batteries by the window of a base.">
-    <img src="img/mining-1920.webp" srcset="img/mining-960.webp 960w, img/mining-1920.webp 1920w" sizes="(max-width: 760px) 92vw, 600px" width="1920" height="1080" loading="lazy" alt="Breaking a blue cobalt rock with a pickaxe in a field of red grass.">
-  </div>
-</section>
-
-<section class="jungle">
-  <img class="bleed tall" src="img/jungle-1920.webp" srcset="img/jungle-960.webp 960w, img/jungle-1920.webp 1920w" sizes="max(100vw, 900px)" width="1920" height="1080" loading="lazy" alt="Lightning strikes behind a small figure in the red jungle during a storm.">
-  <div class="wrap narrow">
-    <h2>The red jungle glows at night</h2>
-    <p>The grass is crimson and the trees stand up on their roots. It's the prettiest place on the planet, and the rain is radioactive.</p>
-    <p>Past it there are dunes that run down to the sea, a swamp full of fireflies, and an island in the sky with waterfalls that turn to mist before they land.</p>
-  </div>
-</section>
-
-<section class="locals">
-  <img class="bleed tall" src="img/rays-1920.webp" srcset="img/rays-960.webp 960w, img/rays-1920.webp 1920w" sizes="max(100vw, 900px)" width="1920" height="1080" loading="lazy" alt="Three huge rays glide through a pink evening sky over a player walking on the beach.">
-  <div class="wrap narrow">
-    <h2>You're not alone</h2>
-    <p>Big gentle rays glide over the beach in the evening. Giant domes drift past like jellyfish and hum to themselves.</p>
-    <p>The spiders crouch before they jump. Now you know.</p>
+<section class="travel full" id="travel">
+  <div class="stack"><video class="bg on" muted loop playsinline preload="none" poster="img/poster-buggy.webp" data-src="video/buggy.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-train.webp" data-src="video/train.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-boat.webp" data-src="video/boat.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-vtol.webp" data-src="video/vtol.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-jetpack.webp" data-src="video/jetpack.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-glider.webp" data-src="video/glider.mp4" aria-hidden="true" tabindex="-1"></video>
+<video class="bg" muted loop playsinline preload="none" poster="img/poster-ferry.webp" data-src="video/ferry.mp4" aria-hidden="true" tabindex="-1"></video></div>
+  <h2>Take the long way home</h2>
+  <div class="hud">
+    <div class="rides" aria-live="polite"><p class="ride on"><b>Buggy</b>Point it at a dune and don't lift your foot.</p>
+<p class="ride"><b>Train</b>It goes all the way round the coast. Sit by the window.</p>
+<p class="ride"><b>Boat</b>Good for the swamp. Better at sunset.</p>
+<p class="ride"><b>VTOL</b>Two tilting rotors and a lot of noise. Lands almost anywhere.</p>
+<p class="ride"><b>Jetpack</b>Hold space. Watch your fuel.</p>
+<p class="ride"><b>Hang glider</b>Jump off the island and see how far you get.</p>
+<p class="ride"><b>Sky ferry</b>It flies itself. Pick a seat and look down.</p></div>
+    <div class="hotbar" role="group" aria-label="Vehicles"><button class="slot key" aria-pressed="true" aria-label="Buggy"><kbd>1</kbd><img src="img/slot-buggy.webp" width="80" height="80" alt="" loading="lazy"></button>
+<button class="slot key" aria-pressed="false" aria-label="Train"><kbd>2</kbd><img src="img/slot-train.webp" width="80" height="80" alt="" loading="lazy"></button>
+<button class="slot key" aria-pressed="false" aria-label="Boat"><kbd>3</kbd><img src="img/slot-boat.webp" width="80" height="80" alt="" loading="lazy"></button>
+<button class="slot key" aria-pressed="false" aria-label="VTOL"><kbd>4</kbd><img src="img/slot-vtol.webp" width="80" height="80" alt="" loading="lazy"></button>
+<button class="slot key" aria-pressed="false" aria-label="Jetpack"><kbd>5</kbd><img src="img/slot-jetpack.webp" width="80" height="80" alt="" loading="lazy"></button>
+<button class="slot key" aria-pressed="false" aria-label="Hang glider"><kbd>6</kbd><img src="img/slot-glider.webp" width="80" height="80" alt="" loading="lazy"></button>
+<button class="slot key" aria-pressed="false" aria-label="Sky ferry"><kbd>7</kbd><img src="img/slot-ferry.webp" width="80" height="80" alt="" loading="lazy"></button></div>
+    <p class="hint">Press 1 to 7</p>
   </div>
 </section>
 
-<section class="travel">
+<section class="servers full" id="servers" data-mode="pve">
+  <div class="stack"><video class="bg on" muted loop playsinline preload="none" poster="img/poster-pve.webp" data-src="video/pve.mp4" aria-hidden="true" tabindex="-1"></video><video class="bg" muted loop playsinline preload="none" poster="img/poster-pvp.webp" data-src="video/pvp.mp4" aria-hidden="true" tabindex="-1"></video></div>
   <div class="wrap">
-    <h2>Take the long way home</h2>
-    <p class="intro">Drive the buggy over the dunes, or ride the train along the coast and look out of the window. Take the boat through the swamp. Strap on a jetpack. Or jump off the floating island with a hang glider and see how far you get.</p>
-    <div class="vehicles">
-      <img class="v-buggy" src="img/buggy-1920.webp" srcset="img/buggy-960.webp 960w, img/buggy-1920.webp 1920w" sizes="(max-width: 760px) 92vw, 800px" width="1920" height="1080" loading="lazy" alt="The armed buggy on top of a dune.">
-      <img class="v-jetpack" src="img/jetpack-1920.webp" srcset="img/jetpack-960.webp 960w, img/jetpack-1920.webp 1920w" sizes="(max-width: 760px) 92vw, 400px" width="1920" height="1080" loading="lazy" alt="A player taking off with the jetpack at sunset.">
-      <img class="v-train" src="img/train-1920.webp" srcset="img/train-960.webp 960w, img/train-1920.webp 1920w" sizes="(max-width: 760px) 92vw, 600px" width="1920" height="1080" loading="lazy" alt="The yellow locomotive on the coast line.">
-      <img class="v-glider" src="img/glider-1920.webp" srcset="img/glider-960.webp 960w, img/glider-1920.webp 1920w" sizes="(max-width: 760px) 92vw, 600px" width="1920" height="1080" loading="lazy" alt="A player under the hang glider over the sea.">
+    <h2>Bring a friend, or keep it to yourself</h2>
+    <div class="env" role="group" aria-label="Server type"><span>Environment</span><button aria-pressed="true">PvE</button><button aria-pressed="false">PvP</button></div>
+    <div class="modes" aria-live="polite">
+      <p class="on">Everybody against the planet. Share a farm, swap seeds, and build something silly together.</p>
+      <p>Everybody against everybody. Build thick walls, lock your doors, and maybe write a program that watches them for you.</p>
     </div>
+    <p class="always">The world carries on while you're asleep. Your crops keep growing, and that hole you dug is still there in the morning.</p>
   </div>
 </section>
 
-<section class="dusk">
-  <div class="wrap two">
-    <div>
-      <h2>Bring a friend, or keep it to yourself</h2>
-      <p>Work together on a PvE server, or lock your doors on a PvP one.</p>
-      <p>The world carries on while you're asleep. Your crops keep growing, and that hole you dug is still there in the morning.</p>
+<section class="end full" id="support">
+  <video class="bg" muted loop playsinline preload="none" poster="img/poster-night.webp" data-src="video/night.mp4" aria-hidden="true" tabindex="-1"></video>
+  <div class="wrap">
+    <div class="last">
+      <img src="img/logo.webp" width="1280" height="250" alt="Diverged" loading="lazy">
+      <p>Early Access on Steam, July 2027</p>
+      <a class="btn big" href="video/diverged-trailer.mp4" data-trailer>Watch the trailer</a>
     </div>
-    <div id="support">
-      <h2>Support and questions</h2>
+    <div class="card help">
+      <h2>Support</h2>
       <dl>
-        <dt>When can I play?</dt>
-        <dd>Early Access opens on Steam in July 2027, for Windows.</dd>
-        <dt>Is it finished?</dt>
-        <dd>Not yet. We think Early Access will take 12 to 18 months, and we'd love your help with it.</dd>
-        <dt>How do I reach you?</dt>
-        <dd>Write to <a href="mailto:support@playdiverged.com">support@playdiverged.com</a>.</dd>
+        <dt>When can I play?</dt><dd>Early Access opens on Steam in July 2027, for Windows.</dd>
+        <dt>Is it finished?</dt><dd>Not yet. We think Early Access will take 12 to 18 months, and we'd love your help with it.</dd>
+        <dt>How do I reach you?</dt><dd>Write to <a href="mailto:support@playdiverged.com">support@playdiverged.com</a>.</dd>
       </dl>
     </div>
   </div>
-  <footer class="wrap">
-    <img src="img/logo.webp" width="1280" height="250" loading="lazy" alt="Diverged">
-    <a class="btn btn-main when-live" href="https://store.steampowered.com/app/2130270/Diverged/">Wishlist on Steam</a>
-    <p>Made by Hydrogen Games. This website uses no cookies and no tracking. Steam is a trademark of Valve Corporation.</p>
-  </footer>
+  <footer>Made by Hydrogen Games. Everything you see here was filmed in the game. This website uses no cookies and no tracking. Steam is a trademark of Valve Corporation.</footer>
 </section>
 </main>
+
+<dialog class="theatre" aria-label="Diverged trailer"><button class="btn" data-close>Close</button><video controls playsinline preload="none" poster="img/trailer-poster.webp"></video></dialog>
 </body>
 </html>
