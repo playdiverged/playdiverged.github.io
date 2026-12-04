@@ -56,7 +56,9 @@ video { width: 100%; aspect-ratio: 16/9; background: #000; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 
 .jungle { background: var(--jungle); padding-bottom: clamp(4rem, 9vw, 8rem); }
-.jungle .tall { height: min(86vh, 60vw); min-height: 420px; object-position: 50% 60%; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+.locals { background: #57404a; padding-bottom: clamp(4rem, 9vw, 8rem); }
+.jungle .tall, .locals .tall { height: min(86vh, 60vw); min-height: 420px; object-position: 50% 60%; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+.locals .tall { object-position: 70% 40%; -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
 .narrow { position: relative; margin-top: -2rem; }
 
 .travel { background: var(--haze); color: #2a1a26; padding-bottom: clamp(4rem, 9vw, 8rem); }
