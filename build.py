@@ -95,9 +95,9 @@ HTML = f'''<!doctype html>
 <link rel="icon" href="img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/oxanium-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script type="application/ld+json">{GAME}</script>
-<script src="site.js?v=7" defer></script>
+<script src="site.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#world">Skip to content</a>
@@ -188,14 +188,14 @@ HTML = f'''<!doctype html>
     <div class="last">
       <img src="img/logo.webp" width="1280" height="250" alt="Diverged" loading="lazy">
       <p>Early Access on Steam, July 2027</p>
-      {cta('big')}
+      <div class="actions">{cta('big')}<a class="btn big ghost" href="{pages.DISCORD}">Join our Discord</a></div>
     </div>
     <div class="card help">
       <h2>Support</h2>
       <dl>
         <dt>When can I play?</dt><dd>Early Access opens on Steam in July 2027, for Windows.</dd>
         <dt>Is it finished?</dt><dd>Not yet. We think Early Access will take 12 to 18 months, and we'd love your help with it.</dd>
-        <dt>How do I reach you?</dt><dd>Write to <a href="mailto:support@playdiverged.com">support@playdiverged.com</a>.</dd>
+        <dt>How do I reach you?</dt><dd>Write to <a href="mailto:support@playdiverged.com">support@playdiverged.com</a>, or ask on <a href="{pages.DISCORD}">Discord</a>.</dd>
       </dl>
     </div>
   </div>

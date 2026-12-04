@@ -7,7 +7,8 @@ SHOTS = [
  ('snow', 'Snow in the forest'), ('sky-island', 'The island in the sky'),
 ]
 MAIL = '<a href="mailto:support@playdiverged.com">support@playdiverged.com</a>'
-FOOT = '<div class="foot"><a href="/">Home</a><a href="/press">Press and creators</a><a href="/privacy">Privacy</a></div>'
+DISCORD = 'https://discord.gg/avqZaAA9CA'  # never expires
+FOOT = f'<div class="foot"><a href="/">Home</a><a href="/press">Press and creators</a><a href="/privacy">Privacy</a><a href="{DISCORD}">Discord</a></div>'
 
 def page(path, title, desc, body, stats):
     return f'''<!doctype html>
@@ -28,7 +29,7 @@ def page(path, title, desc, body, stats):
 <meta name="theme-color" content="#0b1522">
 <link rel="icon" href="/img/icon-64.png" type="image/png">
 <link rel="preload" href="/fonts/oxanium-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 </head>
 <body class="sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -70,6 +71,7 @@ def build(live, steam, stats):
 <dt>Players</dt><dd>Single-player, online co-op (PvE servers) and online PvP</dd>
 <dt>Language</dt><dd>English</dd>
 <dt>Contact</dt><dd>{MAIL}</dd>
+<dt>Community</dt><dd><a href="{DISCORD}">Discord</a></dd>
 </dl>
 </section>
 </div>
@@ -97,6 +99,8 @@ def build(live, steam, stats):
 <p>The website is hosted on GitHub Pages. GitHub records visitors' IP addresses to keep its service safe. We can't see those records. You can read <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
 <h2>When you go to Steam</h2>
 <p>Our links to Steam carry a label that says you came from this website. Steam shows us how many people that was, but not who they were. What you do on Steam is covered by <a href="https://store.steampowered.com/privacy_agreement/">Valve's privacy policy</a>.</p>
+<h2>When you join our Discord</h2>
+<p>We can see your Discord name and what you post there. Discord runs the service, so <a href="https://discord.com/privacy">Discord's privacy policy</a> applies.</p>
 <h2>When you write to us</h2>
 <p>We get your email address and whatever you put in the message. We use it to answer you and to fix the problem you wrote about, and for nothing else. Our email runs on Google Workspace. Ask us to delete your emails and we will.</p>
 <h2>When you play the game</h2>
