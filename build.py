@@ -1,4 +1,5 @@
-# Writes index.html from the lists below. Run: python build.py
+# Writes index.html from the lists below, and the other pages from pages.py. Run: python build.py
+import json, pages
 LIVE = False  # True once the Steam page is public: shows the wishlist buttons
 
 BIOMES = [
@@ -65,6 +66,10 @@ def back(i, b): return vid(b[0], 'bg' + on(i))
 STEAM = 'https://store.steampowered.com/app/2130270/Diverged/?utm_source=playdiverged&amp;utm_medium=web&amp;utm_campaign=website'  # tagged: Steamworks counts visits + wishlists from the site
 # Cloudflare Web Analytics (account admin@playdiverged.com): visit counts, no cookies
 STATS = '''<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bdf943ebca494141a583fd3b884a1ee2"}'></script>'''
+GAME = json.dumps({'@context': 'https://schema.org', '@type': 'VideoGame', 'name': 'Diverged', 'url': 'https://playdiverged.com/', 'image': 'https://playdiverged.com/img/share.jpg',
+ 'description': 'Open world survival on an alien planet. Land, explore, build a home, farm, wire up your base and meet the locals, on your own or with friends.',
+ 'genre': ['Survival', 'Open world', 'Base building'], 'gamePlatform': 'PC', 'operatingSystem': 'Windows', 'playMode': ['SinglePlayer', 'CoOp', 'MultiPlayer'],
+ 'author': {'@type': 'Organization', 'name': 'Hydrogen Games'}, 'publisher': {'@type': 'Organization', 'name': 'Hydrogen Games'}})  # for Google
 TRAILER = 'href="video/diverged-trailer.mp4" data-trailer'
 def cta(c=''):
     if LIVE: return f'<a class="btn {c}" href="{STEAM}">Wishlist on Steam</a>'
@@ -90,8 +95,9 @@ HTML = f'''<!doctype html>
 <link rel="icon" href="img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/oxanium-bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
-<script src="site.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script type="application/ld+json">{GAME}</script>
+<script src="site.js?v=7" defer></script>
 </head>
 <body>
 <a class="skip" href="#world">Skip to content</a>
@@ -193,7 +199,7 @@ HTML = f'''<!doctype html>
       </dl>
     </div>
   </div>
-  <footer>Made by Hydrogen Games. Everything you see here was filmed in the game. This website uses no cookies. We count visits with Cloudflare Web Analytics, which doesn't follow individual visitors. Steam is a trademark of Valve Corporation.</footer>
+  <footer>{pages.FOOT}Made by Hydrogen Games. Everything you see here was filmed in the game. This website uses no cookies. We count visits with Cloudflare Web Analytics, which doesn't follow individual visitors. Steam is a trademark of Valve Corporation.</footer>
 </section>
 </main>
 
@@ -204,3 +210,4 @@ HTML = f'''<!doctype html>
 '''
 open('index.html', 'w', encoding='utf8', newline='\n').write(HTML)
 print('index.html', len(HTML))
+pages.build(LIVE, STEAM, STATS)
