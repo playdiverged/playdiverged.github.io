@@ -62,7 +62,9 @@ def key(i, r): return f'<button class="slot key" aria-pressed="{yes(i)}" aria-la
 def ride(i, r): return f'<p class="ride{on(i)}"><b>{r[1]}</b>{r[2]}</p>'
 def back(i, b): return vid(b[0], 'bg' + on(i))
 
-STEAM = 'https://store.steampowered.com/app/2130270/Diverged/'
+STEAM = 'https://store.steampowered.com/app/2130270/Diverged/?utm_source=playdiverged&amp;utm_medium=web&amp;utm_campaign=website'  # tagged: Steamworks counts visits + wishlists from the site
+# Cloudflare Web Analytics (account admin@playdiverged.com): visit counts, no cookies
+STATS = '''<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bdf943ebca494141a583fd3b884a1ee2"}'></script>'''
 TRAILER = 'href="video/diverged-trailer.mp4" data-trailer'
 def cta(c=''):
     if LIVE: return f'<a class="btn {c}" href="{STEAM}">Wishlist on Steam</a>'
@@ -196,6 +198,7 @@ HTML = f'''<!doctype html>
 </main>
 
 <dialog class="theatre" aria-label="Diverged trailer"><button class="btn" data-close>Close</button><video controls playsinline preload="none" poster="img/trailer-poster.webp"></video></dialog>
+{STATS}
 </body>
 </html>
 '''
