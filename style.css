@@ -212,6 +212,10 @@ footer { width: min(1360px, 92vw); margin-inline: auto; padding: 1.4rem 0 2rem; 
   .bar .btn { padding: .6rem .9rem; font-size: .9rem; }
   .bar .home { display: none; }
   .menu { margin-left: 0; order: -1; font-size: .9rem; }
+  .bar > .btn { margin-left: auto; }
+  .lead { text-wrap: balance; }
+  .lead br { display: none; }
+  .hero .bg { object-position: 72% 50%; }
   .place, .end .wrap { grid-template-columns: 1fr; }
   .strip { --w: 170px; }
   .turn, .hint { display: none; }
