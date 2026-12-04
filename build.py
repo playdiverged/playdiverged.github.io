@@ -193,7 +193,7 @@ HTML = f'''<!doctype html>
       </dl>
     </div>
   </div>
-  <footer>Made by Hydrogen Games. Everything you see here was filmed in the game. This website uses no cookies and no tracking. Steam is a trademark of Valve Corporation.</footer>
+  <footer>Made by Hydrogen Games. Everything you see here was filmed in the game. This website uses no cookies. We count visits with Cloudflare Web Analytics, which doesn't follow individual visitors. Steam is a trademark of Valve Corporation.</footer>
 </section>
 </main>
 
